@@ -1,28 +1,18 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Web HTML Thô</title>
-</head>
-<body>
+name: CI
 
-    <h1>Xin chào!</h1>
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
 
-    <p>Đây là trang web chỉ sử dụng HTML thuần túy. Không có màu sắc hay trang trí.</p>
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-    <hr>
+    steps:
+      - uses: actions/checkout@v4
 
-    <h3>Danh sách các thứ cần học:</h3>
-    <ul>
-        <li>Thẻ tiêu đề (h1, h2, h3)</li>
-        <li>Thẻ đoạn văn (p)</li>
-        <li>Thẻ hình ảnh (img)</li>
-    </ul>
-
-    <p>Bấm vào đây để sang <a href="https://www.google.com" target="_blank">Google</a>.</p>
-
-    <button onclick="alert('HTML là khung xương của trang web!')">Bấm thử vào đây</button>
-
-</body>
-</html>
+      - name: Run a one-line script
+        run: echo "Hello, world! Kiem tra thanh cong."
